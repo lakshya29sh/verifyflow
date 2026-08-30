@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup: create venv + install deps",
+            "type": "shell",
+            "command": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+            "problemMatcher": []
+        },
+        {
+            "label": "Ollama: pull llama3.1:8b",
+            "type": "shell",
+            "command": "ollama pull llama3.1:8b",
+            "problemMatcher": []
+        },
+        {
+            "label": "Run: CLI pipeline",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/python -m src.main \"why small teams ship faster than big teams\"",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Run: API server",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/uvicorn api.app:app --reload --port 8000",
+            "problemMatcher": [],
+            "isBackground": true
+        },
+        {
+            "label": "Run: Streamlit review UI",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/streamlit run ui/review_app.py",
+            "problemMatcher": [],
+            "isBackground": true
+        },
+        {
+            "label": "Test: pytest",
+            "type": "shell",
+            "command": "${workspaceFolder}/.venv/bin/pytest tests/ -v",
+            "problemMatcher": []
+        }
+    ]
+}

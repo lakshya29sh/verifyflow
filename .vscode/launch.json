@@ -1,0 +1,32 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "CLI: run pipeline",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "src.main",
+            "args": ["why small teams ship faster than big teams"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "API: FastAPI (uvicorn)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": ["api.app:app", "--reload", "--port", "8000"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "Tests: pytest",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["tests/", "-v"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
